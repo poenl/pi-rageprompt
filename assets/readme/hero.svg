@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="hero-title hero-desc">
+  <title id="hero-title">pi-rageprompt</title>
+  <desc id="hero-desc">pi 扩展 pi-rageprompt 在消息发送前把普通请求改写成不耐烦的暴君口吻，示例从“请把 src/index.ts 里的超时改成 30 秒”变为“把 src/index.ts 里的超时给我改成 30 秒，立刻办，别问东问西。”</desc>
+
+  <!-- 深色底板：为 GitHub 浅色/深色页面都提供可靠对比 -->
+  <rect width="1200" height="360" rx="24" fill="#0b0c0e"/>
+
+  <!-- 左侧标题区 -->
+  <g id="title-block">
+    <text x="64" y="78" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" letter-spacing="2" fill="#8b8f96">PI EXTENSION / INPUT HOOK</text>
+    <text x="64" y="156" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, sans-serif" font-size="66" font-weight="800" fill="#f2efe6">pi-rageprompt</text>
+    <text x="64" y="210" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, sans-serif" font-size="24" fill="#c9c6bd">发送前把消息改写成不耐烦的暴君口吻</text>
+    <text x="64" y="246" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, sans-serif" font-size="24" fill="#c9c6bd">只改语气，要求、数字、路径、代码原样保留</text>
+    <text x="64" y="316" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#8b8f96">input → rewrite → transform</text>
+  </g>
+
+  <!-- 右侧转换证明：原文输入与改写后的实际输出 -->
+  <g id="proof">
+    <rect x="640" y="80" width="500" height="88" rx="14" fill="#15171a" stroke="#2a2d33" stroke-width="1.5"/>
+    <text x="664" y="106" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" letter-spacing="1.5" fill="#8b8f96">你输入的消息</text>
+    <text x="664" y="144" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, sans-serif" font-size="20" fill="#e4e1d8">请把 src/index.ts 里的超时改成 30 秒</text>
+
+    <!-- 方向箭头：表示同一条消息被改写而不是被回答 -->
+    <line x1="890" y1="176" x2="890" y2="196" stroke="#ff5a1f" stroke-width="3"/>
+    <polygon points="880,194 900,194 890,210" fill="#ff5a1f"/>
+
+    <rect x="640" y="216" width="500" height="112" rx="14" fill="#1d130d" stroke="#7a3013" stroke-width="1.5"/>
+    <text x="664" y="242" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" letter-spacing="1.5" fill="#ff8c5a">实际发送出去的消息</text>
+    <text x="664" y="274" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, sans-serif" font-size="20" font-weight="700" fill="#f2efe6">把 src/index.ts 里的超时给我改成 30 秒，</text>
+    <text x="664" y="302" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, sans-serif" font-size="20" font-weight="700" fill="#f2efe6">立刻办，别问东问西。</text>
+  </g>
+</svg>
