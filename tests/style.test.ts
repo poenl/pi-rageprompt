@@ -5,7 +5,8 @@ import {
   isPassthroughInput,
   OVERLORD_SYSTEM_PROMPT,
   previewText,
-  takeEscapePrefix
+  takeEscapePrefix,
+  wrapUserMessage
 } from '../src/style.ts'
 
 test('parseConfig 默认禁用自动启用并保留预览', () => {
@@ -40,6 +41,11 @@ test('isPassthroughInput 放行斜杠命令和 bash 输入', () => {
 test('takeEscapePrefix 只处理行首反斜杠', () => {
   expect(takeEscapePrefix('\\原样发送')).toBe('原样发送')
   expect(takeEscapePrefix('原样发送')).toBe(undefined)
+})
+
+test('wrapUserMessage 把原文包进定界标签', () => {
+  // 标签内的原文原样保留，仅在外层包裹
+  expect(wrapUserMessage('帮我改代码')).toBe('<user_message>\n帮我改代码\n</user_message>')
 })
 
 test('previewText 压缩空白并截断', () => {

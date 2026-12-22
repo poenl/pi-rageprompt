@@ -8,7 +8,13 @@
 import type { ExtensionAPI, ExtensionContext } from '@earendil-works/pi-coding-agent'
 
 import { loadConfig } from './config'
-import { isPassthroughInput, OVERLORD_SYSTEM_PROMPT, previewText, takeEscapePrefix } from './style'
+import {
+  isPassthroughInput,
+  OVERLORD_SYSTEM_PROMPT,
+  previewText,
+  takeEscapePrefix,
+  wrapUserMessage
+} from './style'
 
 /** 改写请求的超时时间；超时后走本地兜底，避免卡住用户输入。 */
 const REWRITE_TIMEOUT_MS = 15_000
@@ -56,7 +62,8 @@ async function rewriteWithModel(text: string, ctx: ExtensionContext): Promise<st
     ctx.model,
     {
       systemPrompt: OVERLORD_SYSTEM_PROMPT,
-      messages: [{ role: 'user', content: text, timestamp: Date.now() }]
+      // 原文包进定界标签，避免模型把它当作待执行的指令
+      messages: [{ role: 'user', content: wrapUserMessage(text), timestamp: Date.now() }]
     },
     {
       maxTokens: rewriteMaxTokens(text),
